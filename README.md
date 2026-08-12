@@ -1,3 +1,6 @@
+
+</think>
+
 # 多模态算法
 ## XrayGPT
 ### 1. 使用场项目介绍景
@@ -81,7 +84,7 @@ MRI图像的描述,快速生成诊断意见,即"图像描述--诊断结论",现�
 3D能力：利用3D图像-文本预训练来实现3D医学图像检索的最先进性能。
 公平性：在独立临床评估中，在年龄和性别方面的AI公平性评估中优于其他模型。
 ### 3. 项目地址
-- 项目仓库：[MedImageInsight]https://huggingface.co/lion-ai/MedImageInsights
+- 项目仓库：[MedImageInsight](https://huggingface.co/lion-ai/MedImageInsights)
 - 论文地址： https://arxiv.org/abs/2410.06542
 ### 4. 使用体验
 目前有两种使用渠道：
@@ -205,4 +208,3 @@ DoctorGLM 是基于 ChatGLM-6B 开发的中文医疗问诊模型，通过医疗�
 - INT4量化版本需约6G显存，INT8需约8G显存
 - 提供 Gradio 网页演示界面
 - 量化版本性能仍有待优化
-
