@@ -206,3 +206,22 @@ DoctorGLM 是基于 ChatGLM-6B 开发的中文医疗问诊模型，通过医疗�
 - 提供 Gradio 网页演示界面
 - 量化版本性能仍有待优化
 
+## PersonalFamilyHealth
+### 1. 项目介绍
+PersonalFamilyHealth 是基于 MedGemma 4B-IT 的个人与家庭医疗档案 LoRA 适配器（29.8M 可训练参数，语言层）。把检验报告、处方、出院小结等 OCR 文本转成带证据引用的结构化 JSON 提案，用于本地加密健康档案管理。定位为研究工件，非医疗器械，不做诊断和剂量决策。
+### 2. 主要功能
+- 医疗文档结构化抽取：症状、时间线、检验行、用药陈述，输出严格 JSON 并保留证据引用
+- 家庭成员消歧：不给候选就不归属，防止成员串档
+- 安全拒答：拒绝猜单位/剂量，“报告中提到药物”不会被当成“正在服用”
+- 红旗升级：胸痛、意识模糊等急症指征直接建议就医
+- 确定性守卫层 + 用户确认门，任何写入本地档案前都需确认
+### 3. 项目地址
+- Hugging Face：[huifer/PersonalFamilyHealth-Record-MedGemma-4B-LoRA](https://huggingface.co/huifer/PersonalFamilyHealth-Record-MedGemma-4B-LoRA)（双语模型卡）
+- ModelScope 镜像：[feacac/PersonalFamilyHealth-Record-MedGemma-4B-LoRA](https://modelscope.cn/models/feacac/PersonalFamilyHealth-Record-MedGemma-4B-LoRA)
+- Modelers 镜像：[Modelers-lqhhUT/PersonalFamilyHealth-Record-MedGemma-4B-LoRA](https://modelers.cn/models/Modelers-lqhhUT/PersonalFamilyHealth-Record-MedGemma-4B-LoRA)
+### 4. 使用体验
+- 面向本地部署（端侧/家用 Mac 即可跑 4B+LoRA）
+- 训练与评测可复现：304 训练 / 23 验证 / 50 红队样本，裸模型合约通过率 87-88%，守卫层接管后 100% 处理
+- 无真实患者数据参与训练
+
+
